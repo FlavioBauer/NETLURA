@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Netflix</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+
+    <h1>Netflix</h1>
+    <h3>Quem está assistindo?</h3>
+    <button id="themeToggle" aria-label="Ativar modo claro/escuro">Modo Claro</button>
+  </header>
+
+  <main>
+    <ul class="profiles" aria-label="Perfis de usuários">
+      <li class="profile">
+        <a href="catalogo/catalogo.html" data-name="Patrícia" data-image="assets/Perfil 1.png" aria-label="Entrar no perfil de Patrícia">
+          <figure>
+            <img src="assets/Perfil 1.png" alt="Avatar do perfil 1" />
+            <figcaption>Patrícia</figcaption>
+          </figure>
+        </a>
+      </li>
+
+      <li class="profile">
+        <a href="catalogo/catalogo.html" data-name="Gustavo" data-image="assets/Perfil 2.png" aria-label="Entrar no perfil de Gustavo">
+          <figure>
+            <img src="assets/Perfil 2.png" alt="Avatar do perfil 2" />
+            <figcaption>Gustavo</figcaption>
+          </figure>
+        </a>
+      </li>
+
+      <li class="profile">
+        <a href="catalogo/catalogo.html" data-name="Carlos" data-image="assets/Perfil 3.png" aria-label="Entrar no perfil de Carlos">
+          <figure>
+            <img src="assets/Perfil 3.png" alt="Avatar do perfil 3" />
+            <figcaption>Carlos</figcaption>
+          </figure>
+        </a>
+      </li>
+
+      <li class="profile">
+        <a href="catalogo/catalogo.html" data-name="Marina" data-image="assets/Perfil 4.png" aria-label="Entrar no perfil de Marina">
+          <figure>
+            <img src="assets/Perfil 4.png" alt="Avatar do perfil 4" />
+            <figcaption>Marina</figcaption>
+          </figure>
+        </a>
+      </li>
+
+    </ul>
+  </main>
+  <script>
+    const button = document.getElementById('themeToggle');
+    const root = document.documentElement;
+
+    const applyTheme = (theme) => {
+      root.dataset.theme = theme;
+      localStorage.setItem('theme', theme);
+      button.textContent = theme === 'light' ? 'Modo Escuro' : 'Modo Claro';
+    };
+
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const initialTheme = savedTheme || (prefersDark ? 'dark' : 'light');
+
+    applyTheme(initialTheme);
+
+    button.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    const profileLinks = document.querySelectorAll('.profiles .profile a');
+
+    profileLinks.forEach(link => {
+      link.addEventListener('click', (event) => {
+        const name = link.dataset.name;
+        const image = link.dataset.image;
+
+        if (name && image) {
+          localStorage.setItem('perfilAtivoNome', name);
+          // Armazena o caminho relativo (sem / inicial) para suporte local e GitHub Pages
+          const imagePath = image.startsWith('/') ? image.slice(1) : image;
+          localStorage.setItem('perfilAtivoImagem', imagePath);
+        }
+
+        // continua para catalogo.html normalmente
+      });
+    });
+  </script>
+
+  <script src="javascript/index.js"></script>
+</body>
+</html>
